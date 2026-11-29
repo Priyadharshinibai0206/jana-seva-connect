@@ -80,7 +80,6 @@
         {{ t('flaggedReview') }}
       </div>
 
-      <!-- STATUS UPDATE TIMELINE -->
       <div class="status-history">
         <h2>{{ t('statusHistory') }}</h2>
 
@@ -200,41 +199,66 @@ function readStatus() {
 
   if (!c) return;
 
+  if (!("speechSynthesis" in window)) {
+    listenNote.value = "Speech is not supported in this browser.";
+    return;
+  }
+
   window.speechSynthesis.cancel();
 
-  const currentStatus = String(c.status || "").trim().toLowerCase();
+  const isTamil = language.value === "ta";
 
   let statusMessage = "";
 
-  if (currentStatus === "pending") {
-    statusMessage = "Your complaint is pending.";
-  } else if (currentStatus === "in progress") {
-    statusMessage = "Work on your complaint is currently in progress.";
-  } else if (currentStatus === "resolved") {
-    statusMessage = "Your complaint has been resolved.";
+  if (isTamil) {
+    if (c.status === "Pending") {
+      statusMessage = "உங்கள் புகார் இன்னும் பரிசீலனைக்காக காத்திருக்கிறது.";
+    } else if (c.status === "In Progress") {
+      statusMessage = "உங்கள் புகாருக்கான பணி தற்போது நடைபெற்று வருகிறது.";
+    } else if (c.status === "Resolved") {
+      statusMessage = "உங்கள் புகார் தீர்க்கப்பட்டுவிட்டது.";
+    } else {
+      statusMessage = `உங்கள் புகாரின் தற்போதைய நிலை ${c.status}.`;
+    }
   } else {
-    statusMessage = "The current status of your complaint is " + c.status + ".";
+    if (c.status === "Pending") {
+      statusMessage = "Your complaint is pending.";
+    } else if (c.status === "In Progress") {
+      statusMessage = "Work on your complaint is currently in progress.";
+    } else if (c.status === "Resolved") {
+      statusMessage = "Your complaint has been resolved.";
+    } else {
+      statusMessage = `The current status of your complaint is ${c.status}.`;
+    }
   }
 
-  const speechText =
-    `Your complaint ID is ${c.public_id.split("").join(" ")}. ${statusMessage}`;
+  const complaintNumber = c.public_id.split("").join(" ");
+
+  const speechText = isTamil
+    ? `உங்கள் புகார் எண் ${complaintNumber}. ${statusMessage}`
+    : `Your complaint ID is ${complaintNumber}. ${statusMessage}`;
 
   const utterance = new SpeechSynthesisUtterance(speechText);
 
-  utterance.lang = "en-IN";
+  utterance.lang = isTamil ? "ta-IN" : "en-IN";
   utterance.rate = 0.9;
   utterance.pitch = 0.9;
 
   const voices = window.speechSynthesis.getVoices();
 
-  const maleVoice = voices.find(
-    voice =>
-      voice.lang.toLowerCase().startsWith("en") &&
-      /male|david|mark|daniel/i.test(voice.name)
+  const targetLanguage = isTamil ? "ta" : "en";
+
+  const maleVoice = voices.find(voice =>
+    voice.lang.toLowerCase().startsWith(targetLanguage) &&
+    /male|david|mark|daniel/i.test(voice.name)
   );
 
-  if (maleVoice) {
-    utterance.voice = maleVoice;
+  const selectedVoice = maleVoice || voices.find(voice =>
+    voice.lang.toLowerCase().startsWith(targetLanguage)
+  );
+
+  if (selectedVoice) {
+    utterance.voice = selectedVoice;
   }
 
   window.speechSynthesis.speak(utterance);
