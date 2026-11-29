@@ -1,0 +1,29 @@
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-change-this-development-secret}
+      DATABASE_URL: sqlite:////data/janaseva.db
+
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_TEXT_MODEL: ${GROQ_TEXT_MODEL:-openai/gpt-oss-20b}
+      GROQ_AUDIO_MODEL: ${GROQ_AUDIO_MODEL:-whisper-large-v3-turbo}
+      AI_ENABLED: ${AI_ENABLED:-true}
+
+      DEMO_USERNAME: ${DEMO_USERNAME:-municipality}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-Demo@12345}
+
+    volumes:
+      - jana_data:/data
+
+    restart: unless-stopped
+
+volumes:
+  jana_data:
