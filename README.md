@@ -22,9 +22,11 @@ Traditional complaint processes can be time-consuming and may not provide an eas
 
 ## 2. Our Solution
 
-Jana Seva Connect provides a single digital platform where citizens can submit civic complaints and monitor their status.
+Jana Seva Connect provides a digital platform where citizens can submit complaints, receive complaint details and track their progress.
 
-It also provides municipal officers with a dashboard to view and manage complaints. With multilingual support and voice assistance, the platform aims to make civic services more accessible and user-friendly.
+It also provides an officer-facing dashboard to help municipal authorities view and manage complaints.
+
+The platform supports Tamil and English to improve accessibility for citizens.
 
 ## 3. Key Features
 
@@ -51,13 +53,17 @@ It also provides municipal officers with a dashboard to view and manage complain
 
 Jana Seva Connect can be further developed with the following improvements:
 
-- **AI-Based Complaint Classification:** Use machine learning to identify and categorise complaints more accurately.
-- **Image-Based Reporting:** Allow citizens to upload photographs of civic issues as supporting evidence.
-- **Location-Based Tracking:** Use GPS to identify the location of reported problems.
-- **Real-Time Notifications:** Send updates to citizens when complaint statuses change.
-- **Municipal System Integration:** Connect the platform with official municipal systems for smoother complaint handling.
-- **Mobile Application:** Develop an Android and iOS application for easier access.
-- **Advanced Analytics:** Provide reports and insights to help authorities identify frequently reported issues and improve service planning.
+Improved AI-powered complaint classification.
+
+Better support for regional languages.
+
+Advanced voice assistance.
+
+Real-time notifications.
+
+Improved location-based complaint reporting.
+
+Integration with municipal service systems.
 
 ## 6. Project Vision
 
