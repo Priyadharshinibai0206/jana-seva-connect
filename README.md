@@ -53,17 +53,17 @@ The platform supports Tamil and English to improve accessibility for citizens.
 
 Jana Seva Connect can be further developed with the following improvements:
 
-Improved AI-powered complaint classification.
+- **Improved AI-powered complaint classification.**
 
-Better support for regional languages.
+- **Better support for regional languages.**
 
-Advanced voice assistance.
+- **Advanced voice assistance.**
 
-Real-time notifications.
+- **Real-time notifications.**
 
-Improved location-based complaint reporting.
+- **Improved location-based complaint reporting.**
 
-Integration with municipal service systems.
+- **Integration with municipal service systems.**
 
 ## 6. Project Vision
 
