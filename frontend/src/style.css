@@ -1,12 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap');
 
-body:lang(ta) {
-  font-family: 'Noto Sans Tamil', 'DM Sans', sans-serif;
-}
-
 :root {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   color: #172b3a;
   background: #f5f8fa;
   font-synthesis: none;
@@ -22,6 +18,12 @@ body:lang(ta) {
   --shadow: 0 12px 35px rgba(18, 48, 71, 0.07);
 }
 
+/* Tamil font support */
+body:lang(ta),
+html:lang(ta) body {
+  font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -30,9 +32,13 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
 }
 
-button, input, textarea, select {
+button,
+input,
+textarea,
+select {
   font: inherit;
 }
 
@@ -89,7 +95,7 @@ a {
 }
 
 .brand-name {
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 18px;
   font-weight: 800;
   color: var(--navy);
@@ -139,7 +145,7 @@ a {
   align-items: center;
   gap: 8px;
   padding: 8px 13px;
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid rgba(255, 255, 255, .25);
   border-radius: 30px;
   color: #d7f4ed;
   font-size: 12px;
@@ -148,7 +154,7 @@ a {
 }
 
 .hero h1 {
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: clamp(36px, 6vw, 58px);
   line-height: 1.12;
   letter-spacing: -1.8px;
@@ -222,7 +228,7 @@ a {
 }
 
 .section-heading h2 {
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   color: var(--navy);
   font-size: 27px;
   margin: 0 0 8px;
@@ -346,7 +352,7 @@ a {
 
 .form-control:focus {
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(8,127,120,.1);
+  box-shadow: 0 0 0 3px rgba(8, 127, 120, .1);
 }
 
 textarea.form-control {
@@ -385,7 +391,9 @@ textarea.form-control {
 }
 
 @keyframes pulse {
-  50% { box-shadow: 0 0 0 12px rgba(200,78,78,.12); }
+  50% {
+    box-shadow: 0 0 0 12px rgba(200, 78, 78, .12);
+  }
 }
 
 .status-message {
@@ -436,7 +444,7 @@ textarea.form-control {
 }
 
 .page-title {
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   color: var(--navy);
   font-size: 30px;
   margin: 0 0 8px;
@@ -488,7 +496,7 @@ textarea.form-control {
 }
 
 .page-intro h1 {
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   color: var(--navy);
   font-size: clamp(27px, 4vw, 36px);
   font-weight: 800;
@@ -509,7 +517,7 @@ textarea.form-control {
 }
 
 .card h2 {
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   color: var(--navy);
   font-size: 21px;
   font-weight: 800;
@@ -758,7 +766,7 @@ textarea.form-control {
   margin: 22px 0;
 }
 
-.tracking-grid > div {
+.tracking-grid>div {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -779,13 +787,10 @@ textarea.form-control {
   position: relative;
   isolation: isolate;
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       rgba(11, 36, 54, .94),
-      rgba(11, 70, 73, .76)
-    ),
-    url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85')
-    center / cover no-repeat;
+      rgba(11, 70, 73, .76)),
+    url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85') center / cover no-repeat;
 }
 
 @media (max-width: 760px) {
@@ -832,7 +837,6 @@ textarea.form-control {
   color: white;
 }
 
-
 .language-toggle {
   border: 1px solid var(--teal);
   color: var(--teal);
@@ -854,13 +858,10 @@ textarea.form-control {
   width: 100%;
   min-height: 570px;
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       rgba(11, 36, 54, .94),
-      rgba(11, 70, 73, .62)
-    ),
-    url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85')
-    center 48% / cover no-repeat;
+      rgba(11, 70, 73, .62)),
+    url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85') center 48% / cover no-repeat;
 }
 
 .hero-overlay {
@@ -879,7 +880,7 @@ textarea.form-control {
 .hero-content h1 {
   max-width: 760px;
   color: white;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: clamp(40px, 6vw, 68px);
   font-weight: 800;
   line-height: 1.12;
@@ -895,7 +896,7 @@ textarea.form-control {
 
 .hero-content .eyebrow {
   color: #b7f0e3;
-  border: 1px solid rgba(255,255,255,.3);
+  border: 1px solid rgba(255, 255, 255, .3);
 }
 
 .cta-row {
@@ -916,7 +917,7 @@ textarea.form-control {
 }
 
 .section-heading h2 {
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: clamp(25px, 3vw, 34px);
   font-weight: 800;
   color: var(--navy);
@@ -946,7 +947,7 @@ textarea.form-control {
 
 .step-card h3 {
   color: var(--navy);
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 19px;
   font-weight: 800;
   margin: 20px 0 10px;
@@ -1000,7 +1001,7 @@ textarea.form-control {
 
 .departments-section .department-card h3 {
   color: var(--navy);
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 20px;
   line-height: 1.45;
   font-weight: 800;
@@ -1035,7 +1036,7 @@ textarea.form-control {
 
 .home-bottom h2 {
   color: var(--navy);
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 800;
   font-size: 25px;
 }
@@ -1045,6 +1046,7 @@ textarea.form-control {
 }
 
 @media (max-width: 760px) {
+
   .hero-home,
   .hero-overlay {
     min-height: 480px;
@@ -1136,13 +1138,12 @@ textarea.form-control {
   }
 }
 
-
 .municipality-app {
   min-height: 100vh;
   display: flex;
   background: #f4f7f9;
   color: var(--navy);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
 }
 
 .municipality-app .sidebar {
@@ -1161,7 +1162,7 @@ textarea.form-control {
   display: block;
   padding: 5px 10px 25px;
   color: white;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 18px;
   font-weight: 800;
 }
@@ -1169,7 +1170,7 @@ textarea.form-control {
 .municipality-app .brand small {
   display: block;
   color: #b9d0d9;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 12px;
   font-weight: 400;
   margin-top: 6px;
@@ -1197,7 +1198,7 @@ textarea.form-control {
 .municipality-app .foot {
   margin-top: auto;
   padding: 18px 10px 5px;
-  border-top: 1px solid rgba(255,255,255,.15);
+  border-top: 1px solid rgba(255, 255, 255, .15);
   color: #c6d8df;
   font-size: 12px;
   line-height: 1.7;
@@ -1232,7 +1233,7 @@ textarea.form-control {
 .municipality-app .dashboard-top h1 {
   margin: 10px 0;
   color: var(--navy);
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: clamp(25px, 3vw, 34px);
   font-weight: 800;
 }
@@ -1254,7 +1255,7 @@ textarea.form-control {
 
 .municipality-app .stat .n {
   color: var(--navy);
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 30px;
   font-weight: 800;
 }
@@ -1265,10 +1266,21 @@ textarea.form-control {
   margin-top: 5px;
 }
 
-.municipality-app .stat.warn { border-left: 4px solid #e6a23c; }
-.municipality-app .stat.info { border-left: 4px solid #438ac7; }
-.municipality-app .stat.ok { border-left: 4px solid #229b76; }
-.municipality-app .stat.danger { border-left: 4px solid #d65c5c; }
+.municipality-app .stat.warn {
+  border-left: 4px solid #e6a23c;
+}
+
+.municipality-app .stat.info {
+  border-left: 4px solid #438ac7;
+}
+
+.municipality-app .stat.ok {
+  border-left: 4px solid #229b76;
+}
+
+.municipality-app .stat.danger {
+  border-left: 4px solid #d65c5c;
+}
 
 .municipality-app .grid2 {
   display: grid;
@@ -1420,7 +1432,7 @@ textarea.form-control {
 
 .municipality-app .dept-card .n {
   color: var(--teal);
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 30px;
   font-weight: 800;
 }
@@ -1449,7 +1461,7 @@ textarea.form-control {
   margin: 16px 0;
 }
 
-.municipality-app .cluster-detail .row > div {
+.municipality-app .cluster-detail .row>div {
   min-width: 0;
 }
 
@@ -1506,7 +1518,7 @@ textarea.form-control {
 
 .card.login h1 {
   color: var(--navy);
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 30px;
   font-weight: 800;
   margin: 12px 0;
@@ -1519,7 +1531,6 @@ textarea.form-control {
 .card.login .actions .btn {
   width: 100%;
 }
-
 
 @media (max-width: 1000px) {
   .municipality-app .stats {
@@ -1620,7 +1631,6 @@ textarea.form-control {
   }
 }
 
-
 .municipality-app .dept-card .department-icon {
   margin-bottom: 16px;
 }
@@ -1646,7 +1656,7 @@ textarea.form-control {
   margin: 22px 0;
 }
 
-.municipality-app .group-info > div {
+.municipality-app .group-info>div {
   min-width: 0;
 }
 
@@ -1698,7 +1708,6 @@ textarea.form-control {
     grid-column: auto;
   }
 }
-
 
 .municipality-app .report-section {
   margin-bottom: 24px;
@@ -1847,7 +1856,6 @@ textarea.form-control {
   }
 }
 
-
 .municipality-app .sidebar {
   display: flex;
   flex-direction: column;
@@ -1957,7 +1965,6 @@ textarea.form-control {
     font-size: 13px;
   }
 }
-
 
 .tracking-head .eyebrow {
   color: #123047;
@@ -2101,4 +2108,48 @@ textarea.form-control {
 .card.login {
   width: min(100%, 460px);
   margin: 0 auto;
+}
+
+/* Ensure Tamil text uses Noto Sans Tamil throughout the application */
+html:lang(ta) *,
+body:lang(ta) *,
+#app:lang(ta) * {
+  font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+
+
+
+/* Consistent dark navy navigation buttons */
+.nav-links .nav-item-button,
+.nav-links .nav-button,
+.nav-links .language-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 2px solid #0F293A;
+  border-radius: 10px;
+  background: #0F293A;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+  font-family: inherit;
+  box-shadow: none;
+  transform: none;
+  transition: none;
+  cursor: pointer;
+}
+
+/* Keep the same appearance on hover and focus */
+.nav-links .nav-item-button:hover,
+.nav-links .nav-button:hover,
+.nav-links .language-toggle:hover,
+.nav-links .nav-item-button:focus,
+.nav-links .nav-button:focus,
+.nav-links .language-toggle:focus {
+  background: #0F293A;
+  color: #FFFFFF;
+  border-color: #0F293A;
+  box-shadow: none;
+  transform: none;
 }

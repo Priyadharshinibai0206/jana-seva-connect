@@ -18,9 +18,17 @@ import { language, t, toggleLanguage } from '../services/language.js'
       </RouterLink>
 
       <nav class="nav-links">
-        <RouterLink to="/">{{ t('home') }}</RouterLink>
-        <a href="/#how-it-works">{{ t('how') }}</a>
-        <a href="/#departments">{{ t('departments') }}</a>
+        <RouterLink to="/" class="nav-item-button">
+          {{ t('home') }}
+        </RouterLink>
+
+        <a href="/#how-it-works" class="nav-item-button">
+          {{ t('how') }}
+        </a>
+
+        <a href="/#departments" class="nav-item-button">
+          {{ t('departments') }}
+        </a>
 
         <RouterLink to="/municipality/login" class="nav-button">
           Officer Login

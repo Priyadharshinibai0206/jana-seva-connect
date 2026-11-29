@@ -123,7 +123,11 @@ const translations = {
     statusHistory: "Status Update History",
     noStatusUpdates: "No status updates have been recorded yet.",
     noUpdateNote: "No additional note was provided.",
-    listenStatus: "Listen to status"
+    voiceComplaintIdPrefix: "Your complaint ID is",
+    voiceStatusPending: "Your complaint is pending.",
+    voiceStatusInProgress: "Work on your complaint is currently in progress.",
+    voiceStatusResolved: "Your complaint has been resolved.",
+    voiceStatusOtherPrefix: "The current status of your complaint is"
   },
 
   ta: {
@@ -227,7 +231,7 @@ const translations = {
     complaintSummary: "புகார் சுருக்கம்",
     noSummary: "சுருக்கம் எதுவும் இல்லை.",
     flaggedReview: "இந்தப் புகார் மாநகராட்சி ஊழியரின் சரிபார்ப்புக்காகக் குறிக்கப்பட்டுள்ளது.",
-    listenStatus: "நிலையை ஒலியாகக் கேட்கவும்",
+    listenStatus: "புகாரின் நிலையை அறியவும்",
     listenUnavailable: "இந்த உலாவியில் உரையை ஒலியாக மாற்றும் வசதி இல்லை.",
     notAvailable: "கிடைக்கவில்லை",
     enterComplaintId: "உங்கள் புகார் எண்ணை உள்ளிடவும்.",
@@ -242,10 +246,14 @@ const translations = {
     pending: "நிலுவையில்",
     inProgress: "நடைபெறுகிறது",
     resolved: "தீர்க்கப்பட்டது",
-    statusHistory: "நிலை புதுப்பிப்பு வரலாறு",
-    noStatusUpdates: "இதுவரை நிலை புதுப்பிப்புகள் எதுவும் இல்லை.",
+    statusHistory: "புகாரின் தற்போதைய நிலை",
+    noStatusUpdates: "உங்கள் புகாரின் நிலை மாற்றங்கள் இன்னும் பதிவாகவில்லை.",
     noUpdateNote: "கூடுதல் குறிப்பு வழங்கப்படவில்லை.",
-    listenStatus: "நிலையை ஒலியாகக் கேட்கவும்"
+    voiceComplaintIdPrefix: "உங்கள் புகார் எண்",
+    voiceStatusPending: "உங்கள் புகார் நிலுவையில் உள்ளது.",
+    voiceStatusInProgress: "உங்கள் புகார் மீதான பணி தற்போது நடைபெற்று வருகிறது.",
+    voiceStatusResolved: "உங்கள் புகார் தீர்க்கப்பட்டுவிட்டது.",
+    voiceStatusOtherPrefix: "உங்கள் புகாரின் தற்போதைய நிலை"
   }
 };
 

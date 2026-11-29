@@ -1,3 +1,4 @@
+
 <template>
   <main class="wrap">
     <div class="page-intro">
@@ -141,7 +142,7 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import StatusBadge from "../components/StatusBadge.vue";
 import { api, formatDate } from "../services/api";
@@ -176,7 +177,6 @@ async function track() {
 
     complaint.value = result.complaint;
     statusHistory.value = result.status_history || [];
-
   } catch (error) {
     alert.value = error.message;
   } finally {
@@ -194,79 +194,183 @@ function statusLabel(status) {
   return t(statusKeys[status] || status);
 }
 
-function readStatus() {
+const VOICE_CONFIG = {
+  en: {
+    lang: "en-IN",
+    prefix: "en"
+  },
+  ta: {
+    lang: "ta-IN",
+    prefix: "ta"
+  }
+};
+
+function getAvailableVoices() {
+  return new Promise((resolve) => {
+    const voices = window.speechSynthesis.getVoices();
+
+    if (voices.length > 0) {
+      resolve(voices);
+      return;
+    }
+
+    let finished = false;
+    let timeoutId;
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+
+      window.speechSynthesis.removeEventListener(
+        "voiceschanged",
+        handleVoicesChanged
+      );
+
+      clearTimeout(timeoutId);
+      resolve(window.speechSynthesis.getVoices());
+    };
+
+    const handleVoicesChanged = () => {
+      if (window.speechSynthesis.getVoices().length > 0) {
+        finish();
+      }
+    };
+
+    window.speechSynthesis.addEventListener(
+      "voiceschanged",
+      handleVoicesChanged
+    );
+
+    timeoutId = setTimeout(finish, 2000);
+  });
+}
+
+function selectVoiceForLanguage(voices, config) {
+  const matchingVoices = voices.filter(
+    (voice) =>
+      voice.lang &&
+      voice.lang.toLowerCase().startsWith(config.prefix)
+  );
+
+  if (!matchingVoices.length) {
+    return null;
+  }
+
+  return (
+    matchingVoices.find(
+      (voice) =>
+        voice.lang.toLowerCase() === config.lang.toLowerCase()
+    ) || matchingVoices[0]
+  );
+}
+
+function buildStatusSpeech(c, activeLang) {
+  const currentStatus = String(c.status || "").trim().toLowerCase();
+
+  if (activeLang === "ta") {
+    if (currentStatus === "pending") {
+      return "உங்கள் புகார் நிலுவையில் உள்ளது.";
+    }
+
+    if (currentStatus === "in progress") {
+      return "உங்கள் புகார் மீதான பணி தற்போது நடைபெற்று வருகிறது.";
+    }
+
+    if (currentStatus === "resolved") {
+      return "உங்கள் புகார் தீர்க்கப்பட்டுவிட்டது.";
+    }
+
+    return "உங்கள் புகாரின் நிலை புதுப்பிக்கப்பட்டுள்ளது.";
+  }
+
+  if (currentStatus === "pending") {
+    return "Your complaint is pending.";
+  }
+
+  if (currentStatus === "in progress") {
+    return "Your complaint is currently in progress.";
+  }
+
+  if (currentStatus === "resolved") {
+    return "Your complaint has been resolved.";
+  }
+
+  return "Your complaint status has been updated.";
+}
+
+async function readStatus() {
   const c = complaint.value;
 
   if (!c) return;
 
-  if (!("speechSynthesis" in window)) {
-    listenNote.value = "Speech is not supported in this browser.";
+  if (
+    !("speechSynthesis" in window) ||
+    typeof SpeechSynthesisUtterance === "undefined"
+  ) {
+    listenNote.value = t("listenUnavailable");
     return;
   }
 
+  const activeLang = language.value === "ta" ? "ta" : "en";
+  const config = VOICE_CONFIG[activeLang];
+
+  listenNote.value = "";
+
   window.speechSynthesis.cancel();
 
-  const isTamil = language.value === "ta";
+  const voices = await getAvailableVoices();
 
-  let statusMessage = "";
+  if (language.value !== activeLang) return;
 
-  if (isTamil) {
-    if (c.status === "Pending") {
-      statusMessage = "உங்கள் புகார் இன்னும் பரிசீலனைக்காக காத்திருக்கிறது.";
-    } else if (c.status === "In Progress") {
-      statusMessage = "உங்கள் புகாருக்கான பணி தற்போது நடைபெற்று வருகிறது.";
-    } else if (c.status === "Resolved") {
-      statusMessage = "உங்கள் புகார் தீர்க்கப்பட்டுவிட்டது.";
-    } else {
-      statusMessage = `உங்கள் புகாரின் தற்போதைய நிலை ${c.status}.`;
-    }
-  } else {
-    if (c.status === "Pending") {
-      statusMessage = "Your complaint is pending.";
-    } else if (c.status === "In Progress") {
-      statusMessage = "Work on your complaint is currently in progress.";
-    } else if (c.status === "Resolved") {
-      statusMessage = "Your complaint has been resolved.";
-    } else {
-      statusMessage = `The current status of your complaint is ${c.status}.`;
-    }
+  const selectedVoice = selectVoiceForLanguage(voices, config);
+
+  if (!selectedVoice) {
+    listenNote.value = t("listenUnavailable");
+    return;
   }
 
-  const complaintNumber = c.public_id.split("").join(" ");
+  const utterance = new SpeechSynthesisUtterance(
+    buildStatusSpeech(c, activeLang)
+  );
 
-  const speechText = isTamil
-    ? `உங்கள் புகார் எண் ${complaintNumber}. ${statusMessage}`
-    : `Your complaint ID is ${complaintNumber}. ${statusMessage}`;
-
-  const utterance = new SpeechSynthesisUtterance(speechText);
-
-  utterance.lang = isTamil ? "ta-IN" : "en-IN";
+  utterance.lang = config.lang;
+  utterance.voice = selectedVoice;
   utterance.rate = 0.9;
   utterance.pitch = 0.9;
 
-  const voices = window.speechSynthesis.getVoices();
-
-  const targetLanguage = isTamil ? "ta" : "en";
-
-  const maleVoice = voices.find(voice =>
-    voice.lang.toLowerCase().startsWith(targetLanguage) &&
-    /male|david|mark|daniel/i.test(voice.name)
-  );
-
-  const selectedVoice = maleVoice || voices.find(voice =>
-    voice.lang.toLowerCase().startsWith(targetLanguage)
-  );
-
-  if (selectedVoice) {
-    utterance.voice = selectedVoice;
-  }
+  utterance.onerror = (event) => {
+    if (
+      event.error !== "interrupted" &&
+      event.error !== "canceled"
+    ) {
+      listenNote.value = t("listenUnavailable");
+    }
+  };
 
   window.speechSynthesis.speak(utterance);
 }
 
+watch(language, () => {
+  listenNote.value = "";
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+});
+
 onMounted(() => {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+  }
+
   if (complaintId.value) {
     track();
+  }
+});
+
+onBeforeUnmount(() => {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
   }
 });
 </script>
