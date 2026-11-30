@@ -38,7 +38,7 @@ The platform supports Tamil and English to improve accessibility for citizens.
 - **Officer Dashboard:** Helps officers view and manage submitted complaints.
 - **Status Management:** Allows complaint progress to be updated.
 
-  ## Technology Stack
+## 4. Technology Stack
 
 | *Component* | *Technology* |
 |---|---|
