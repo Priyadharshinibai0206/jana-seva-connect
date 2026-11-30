@@ -38,16 +38,77 @@ The platform supports Tamil and English to improve accessibility for citizens.
 - **Officer Dashboard:** Helps officers view and manage submitted complaints.
 - **Status Management:** Allows complaint progress to be updated.
 
-## 4. Technology Stack
+  ## Technology Stack
 
-| Component | Technology |
+| *Component* | *Technology* |
 |---|---|
-| Frontend | HTML, CSS, JavaScript |
+| Frontend | Vue.js 3, HTML, CSS, JavaScript |
+| Frontend Build Tool | Vite |
 | Backend | Python, Flask |
 | Database | SQLite |
-| Voice Assistance | Web Speech API |
-| Data Visualisation | Chart.js |
+| ORM | Flask-SQLAlchemy |
+| Voice Transcription | Groq Whisper |
+| AI Processing | Groq GPT-OSS |
+| Background Tasks | Celery |
+| Message Broker | Redis |
 | Containerisation | Docker, Docker Compose |
+| Production Server | Gunicorn |
+
+# 🔄 How It Works
+
+1. A citizen opens the Jana Seva Connect portal.
+2. The citizen enters a civic complaint using voice or text.
+3. The system assists with complaint classification.
+4. The citizen reviews and submits the complaint.
+5. The complaint is stored in the application database.
+6. Municipal officers can access complaints through the officer dashboard.
+7. Citizens can track their complaint status.
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Git
+- Docker Desktop
+- Docker Compose
+
+### Installation
+How GitHub → Docker → Application works
+1. GitHub – Get the project
+   
+   Your friend clones the repository onto their computer.
+   git clone https://github.com/Priyadharshinibai0206/jana-seva-connect.git
+2. Open the project
+   cd jana-seva-connect
+   
+   
+   Open this folder in VS Code.
+3. Configure environment variables
+   
+   Create a local .env file using .env.example as a reference. Add the required API key and other secrets.
+4. Start Docker Desktop
+   
+   Make sure Docker Desktop is running.
+5. Build and run Docker
+   docker compose up --build
+   
+   
+   Docker reads the Dockerfile and Docker Compose configuration.
+6. Docker builds the application
+   - Installs frontend dependencies using npm.
+   - Builds the Vue frontend.
+   - Installs Python backend dependencies.
+   - Copies the frontend build into the backend image.
+   - Prepares the database and sample data.
+   - Starts the Flask application using Gunicorn.
+7. Open the application
+   
+   Visit:
+   
+   http://localhost:5000
+   
+   Your Jana Seva Connect application should open!
 
 ## 5. Future Scope
 
