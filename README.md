@@ -1,6 +1,6 @@
 # jana-seva-connect
 A multilingual civic complaint management platform that helps citizens report local issues, track complaint status, and connect with municipal authorities through Tamil and English voice assistance.
-# Jana Seva Connect 🏙️
+# Jana Seva Connect 
 
 ### A Better City Starts With Your Voice.
 
@@ -54,7 +54,7 @@ The platform supports Tamil and English to improve accessibility for citizens.
 | Containerisation | Docker, Docker Compose |
 | Production Server | Gunicorn |
 
-# 🔄 How It Works
+#  How It Works
 
 1. A citizen opens the Jana Seva Connect portal.
 2. The citizen enters a civic complaint using voice or text.
@@ -63,7 +63,7 @@ The platform supports Tamil and English to improve accessibility for citizens.
 5. The complaint is stored in the application database.
 6. Municipal officers can access complaints through the officer dashboard.
 7. Citizens can track their complaint status.
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
