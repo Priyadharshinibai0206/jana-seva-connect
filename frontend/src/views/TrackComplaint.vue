@@ -135,7 +135,9 @@
           🔊 {{ t('listenStatus') }}
         </button>
 
-        <span v-if="listenNote" class="muted small">{{ listenNote }}</span>
+        <span v-if="listenNote" class="muted small">
+          {{ listenNote }}
+        </span>
       </div>
     </section>
   </main>
@@ -162,6 +164,8 @@ async function track() {
   complaint.value = null;
   statusHistory.value = [];
   listenNote.value = "";
+
+  stopSpeech();
 
   if (!complaintId.value.trim()) {
     alert.value = t("enterComplaintId");
@@ -204,46 +208,6 @@ const VOICE_CONFIG = {
     prefix: "ta"
   }
 };
-
-function getAvailableVoices() {
-  return new Promise((resolve) => {
-    const voices = window.speechSynthesis.getVoices();
-
-    if (voices.length > 0) {
-      resolve(voices);
-      return;
-    }
-
-    let finished = false;
-    let timeoutId;
-
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-
-      window.speechSynthesis.removeEventListener(
-        "voiceschanged",
-        handleVoicesChanged
-      );
-
-      clearTimeout(timeoutId);
-      resolve(window.speechSynthesis.getVoices());
-    };
-
-    const handleVoicesChanged = () => {
-      if (window.speechSynthesis.getVoices().length > 0) {
-        finish();
-      }
-    };
-
-    window.speechSynthesis.addEventListener(
-      "voiceschanged",
-      handleVoicesChanged
-    );
-
-    timeoutId = setTimeout(finish, 2000);
-  });
-}
 
 function selectVoiceForLanguage(voices, config) {
   const matchingVoices = voices.filter(
@@ -298,10 +262,20 @@ function buildStatusSpeech(c, activeLang) {
   return "Your complaint status has been updated.";
 }
 
-async function readStatus() {
+function stopSpeech() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.resume();
+  }
+}
+
+function readStatus() {
   const c = complaint.value;
 
-  if (!c) return;
+  if (!c) {
+    listenNote.value = t("enterComplaintId");
+    return;
+  }
 
   if (
     !("speechSynthesis" in window) ||
@@ -316,46 +290,55 @@ async function readStatus() {
 
   listenNote.value = "";
 
-  window.speechSynthesis.cancel();
+  try {
+    stopSpeech();
 
-  const voices = await getAvailableVoices();
+    const utterance = new SpeechSynthesisUtterance(
+      buildStatusSpeech(c, activeLang)
+    );
 
-  if (language.value !== activeLang) return;
+    utterance.lang = config.lang;
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
 
-  const selectedVoice = selectVoiceForLanguage(voices, config);
+    // Prefer the requested language voice when available.
+    // Otherwise, let the browser choose its default voice.
+    const voices = window.speechSynthesis.getVoices();
+    const selectedVoice = selectVoiceForLanguage(voices, config);
 
-  if (!selectedVoice) {
-    listenNote.value = t("listenUnavailable");
-    return;
-  }
-
-  const utterance = new SpeechSynthesisUtterance(
-    buildStatusSpeech(c, activeLang)
-  );
-
-  utterance.lang = config.lang;
-  utterance.voice = selectedVoice;
-  utterance.rate = 0.9;
-  utterance.pitch = 0.9;
-
-  utterance.onerror = (event) => {
-    if (
-      event.error !== "interrupted" &&
-      event.error !== "canceled"
-    ) {
-      listenNote.value = t("listenUnavailable");
+    if (selectedVoice) {
+      utterance.voice = selectedVoice;
     }
-  };
 
-  window.speechSynthesis.speak(utterance);
+    utterance.onstart = () => {
+      listenNote.value = "";
+    };
+
+    utterance.onend = () => {
+      listenNote.value = "";
+    };
+
+    utterance.onerror = (event) => {
+      if (
+        event.error !== "interrupted" &&
+        event.error !== "canceled"
+      ) {
+        console.error("Voice assistant error:", event.error);
+        listenNote.value = t("listenUnavailable");
+      }
+    };
+
+    window.speechSynthesis.speak(utterance);
+
+  } catch (error) {
+    console.error("Voice assistant failed:", error);
+    listenNote.value = t("listenUnavailable");
+  }
 }
 
 watch(language, () => {
   listenNote.value = "";
-
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
+  stopSpeech();
 });
 
 onMounted(() => {
@@ -369,8 +352,6 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
+  stopSpeech();
 });
 </script>
